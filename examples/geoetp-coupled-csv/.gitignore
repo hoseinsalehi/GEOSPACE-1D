@@ -1,0 +1,8 @@
+# outputs written by the runs
+data/*/*.gpkg
+data/*/*.gpkg-*
+data/*/*_hourly.csv
+data/*/*.log
+data/*/geoetp_coupled/
+data/*/geoetp_coupled_converted/
+.tmp/

@@ -1,0 +1,25 @@
+parameter,value
+station,IT-Tor
+period_start,2019-01-01 00:00
+period_end,2020-12-31 23:00
+time_step_minutes,60
+time_zone,UTC
+model_cell_index,10564
+elevation_m,2068.0
+lat_wgs84,45.841655483354955
+lon_wgs84,7.576232644175953
+x_epsg3035,4132500.0
+y_epsg3035,2528500.0
+leaf_resistance_multiplier,3.6700000762939453
+soil_theta_s,0.4008259551779114
+soil_field_capacity_topsoil,0.2892219583246032
+soil_wilting_point_topsoil,0.13417475166723988
+soil_field_capacity_rootzone,0.2958106689028729
+soil_wilting_point_rootzone,0.1417221418832083
+soil_reference_depth,0.17499999701976776
+root_depth_m,1.0
+canopy_height_m,0.4000000059604645
+column_bottom_m,-2.0
+cell_size_m,0.01
+initial_condition,"hydrostatic, water table at the base (-2.0 m)"
+irrigation_rule,none

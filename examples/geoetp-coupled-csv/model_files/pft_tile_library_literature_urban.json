@@ -1,0 +1,290 @@
+{
+ "minimum_fraction": 0.05,
+ "maximum_active_tiles": 4,
+ "classes": [
+  {
+   "name": "arable",
+   "codes": [
+    12,
+    19,
+    20,
+    21,
+    22
+   ],
+   "lai_shape": [
+    0.2,
+    0.25,
+    0.45,
+    0.7,
+    0.95,
+    1.0,
+    0.95,
+    0.75,
+    0.55,
+    0.35,
+    0.25,
+    0.2
+   ],
+   "leaf_resistance_multiplier": 4.0,
+   "leaf_characteristic_length_m": 0.015,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "arable_irrigated",
+   "codes": [
+    13
+   ],
+   "lai_shape": [
+    0.2,
+    0.25,
+    0.45,
+    0.7,
+    0.95,
+    1.0,
+    0.95,
+    0.75,
+    0.55,
+    0.35,
+    0.25,
+    0.2
+   ],
+   "leaf_resistance_multiplier": 4.0,
+   "leaf_characteristic_length_m": 0.0825,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "rice",
+   "codes": [
+    14
+   ],
+   "lai_shape": [
+    0.0,
+    0.0,
+    0.05,
+    0.2,
+    0.55,
+    0.9,
+    1.0,
+    0.95,
+    0.65,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "leaf_resistance_multiplier": 3.0,
+   "leaf_characteristic_length_m": 0.015,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "woody_crop",
+   "codes": [
+    15,
+    16,
+    17
+   ],
+   "lai_shape": [
+    0.35,
+    0.4,
+    0.6,
+    0.85,
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    0.8,
+    0.6,
+    0.45,
+    0.35
+   ],
+   "leaf_resistance_multiplier": 6.67,
+   "leaf_characteristic_length_m": 0.06,
+   "leaf_length_provenance": "UNRESOLVED - retained prior estimate, not literature"
+  },
+  {
+   "name": "grass_pasture",
+   "codes": [
+    18,
+    26,
+    27,
+    28,
+    29
+   ],
+   "lai_shape": [
+    0.35,
+    0.45,
+    0.65,
+    0.85,
+    1.0,
+    1.0,
+    0.95,
+    0.85,
+    0.7,
+    0.55,
+    0.4,
+    0.35
+   ],
+   "leaf_resistance_multiplier": 3.67,
+   "leaf_characteristic_length_m": 0.012,
+   "leaf_length_provenance": "UNRESOLVED - retained prior estimate, not literature"
+  },
+  {
+   "name": "broadleaf_forest",
+   "codes": [
+    23
+   ],
+   "lai_shape": [
+    0.35,
+    0.4,
+    0.65,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    0.8,
+    0.6,
+    0.45,
+    0.35
+   ],
+   "leaf_resistance_multiplier": 6.67,
+   "leaf_characteristic_length_m": 0.03,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "conifer_forest",
+   "codes": [
+    24
+   ],
+   "lai_shape": [
+    0.85,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    0.9,
+    0.85,
+    0.85
+   ],
+   "leaf_resistance_multiplier": 10.0,
+   "leaf_characteristic_length_m": 0.0025,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "larch_deciduous",
+   "codes": [],
+   "lai_shape": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "leaf_resistance_multiplier": 10.0,
+   "leaf_characteristic_length_m": 0.0025,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "mixed_forest",
+   "codes": [
+    25
+   ],
+   "lai_shape": [
+    0.6,
+    0.63,
+    0.78,
+    0.93,
+    1.0,
+    1.0,
+    1.0,
+    0.98,
+    0.88,
+    0.75,
+    0.65,
+    0.6
+   ],
+   "leaf_resistance_multiplier": 8.34,
+   "leaf_characteristic_length_m": 0.016,
+   "leaf_length_provenance": "literature"
+  },
+  {
+   "name": "wetland",
+   "codes": [
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "lai_shape": [
+    0.25,
+    0.3,
+    0.5,
+    0.75,
+    0.95,
+    1.0,
+    1.0,
+    0.9,
+    0.7,
+    0.5,
+    0.35,
+    0.25
+   ],
+   "leaf_resistance_multiplier": 3.67,
+   "leaf_characteristic_length_m": 0.015,
+   "leaf_length_provenance": "UNRESOLVED - retained prior estimate, not literature"
+  }
+ ],
+ "bare_soil": {
+  "name": "bare_soil",
+  "codes": [
+   30,
+   31,
+   32,
+   34
+  ]
+ },
+ "water": {
+  "name": "water",
+  "codes": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   50
+  ]
+ },
+ "excluded_codes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  33,
+  48,
+  49
+ ],
+ "canonical_class_set_note": "Canonical class set with leaf characteristic lengths taken from the literature where a formulation-matched value exists. Sources and tiers are in leaf_characteristic_length_literature.csv. grass_pasture, woody_crop and wetland are UNRESOLVED and retain a prior undocumented estimate. Monthly leaf-length blocks are removed because no literature source supports a seasonal cycle in this parameter.",
+ "urban": {
+  "name": "urban_impervious",
+  "codes": []
+ },
+ "urban_note": "2026-11-20: sealed urban tile; its fractions come from HRL Imperviousness through the cell override table (no land-cover codes)."
+}

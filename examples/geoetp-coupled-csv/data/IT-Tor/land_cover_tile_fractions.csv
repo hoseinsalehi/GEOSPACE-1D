@@ -1,0 +1,4 @@
+# GEOET-P tile fractions with sealed urban tile (build_urban_tile_fractions.py). IT-Tor
+source_cell,pft_name,weight
+0,grass_pasture,0.600000
+0,conifer_forest,0.400000
