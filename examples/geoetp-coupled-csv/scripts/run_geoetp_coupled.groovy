@@ -86,7 +86,7 @@ def irrVol = [:]
 boolean irrRule = (System.getenv("IRR_RULE") != null ? System.getenv("IRR_RULE") : (csvMode ? (site.irrigation_rule ?: "none") : "")) == "deficit"
 double irrMad = (System.getenv("IRR_MAD") ?: "0.5") as double
 int irrM0 = ((System.getenv("IRR_MONTHS") ?: "4-9").split("-")[0]) as int, irrM1 = ((System.getenv("IRR_MONTHS") ?: "4-9").split("-")[1]) as int
-if (System.getenv("IRRIGATION_CSV")) new File(System.getenv("IRRIGATION_CSV")).eachLine { l, i -> def f = l.split(",", -1); if (i > 1 && f[0] == args[0]) { irrDates << f[1].trim(); if (f.size() > 2 && f[2].trim()) irrVol[f[1].trim()] = f[2].trim() } }
+if (System.getenv("IRRIGATION_CSV")) new File(System.getenv("IRRIGATION_CSV")).eachLine { l, i -> def f = l.split(",", -1); if (i > 1 && f[0] == station) { irrDates << f[1].trim(); if (f.size() > 2 && f[2].trim()) irrVol[f[1].trim()] = f[2].trim() } }
 // Water table (env BOTTOM_HEAD_M): pressure head at the column base (m); replaces free drainage by a Dirichlet bottom.
 String bottomHead = System.getenv("BOTTOM_HEAD_M")
 def ST = System.getenv("STATIONS_DIR") ?: "stations"
@@ -160,6 +160,9 @@ new File(topbcCsv).eachLine { line, i -> if (i > 1) { def f = line.split(","); t
 // Root depth: the surface model's hourly root depth (column 3 of the top-boundary file, whole cm) when present, so that
 // both components see the same root zone; otherwise the fixed GEOSPACE depth.
 boolean dynamicRoots = !rootSeries.isEmpty() && System.getenv("DYNAMIC_ROOTS") != "0"
+// Root depth is used in whole cm (cell faces of the 1-cm column). A depth that falls on a node (e.g. 0.125 m from the
+// csv files) makes BrokerGEO return no uptake for that step.
+def rootCm = { double r -> Math.max(0.02, Math.rint(r * 100.0) / 100.0) }
 double rdNow = Math.abs(rootDepth)
 // Root-zone theta handed to the surface model: "effective" (default) = WP_rz + (FC_rz - WP_rz) * mean over root-zone
 // cells of clip((theta_i - WP_i)/(FC_i - WP_i), 0, 1), so cells below their own wilting point add no available water,
@@ -209,14 +212,14 @@ def coupler = new SubsurfaceCoupler() {
     double[] soilMoisture(int sourceCell, DateTime date) {
         if (sourceCell != cell) return null
         if (!coupled) return [Double.NaN, Double.NaN] as double[]
-        if (dynamicRoots) { Double r = rootSeries[date.toString("yyyy-MM-dd HH:mm")]; if (r != null) rdNow = Math.max(0.02, r) }
+        if (dynamicRoots) { Double r = rootSeries[date.toString("yyyy-MM-dd HH:mm")]; if (r != null) rdNow = rootCm(r) }
         def t = thetaNow(); return [t[0], t[1]] as double[]
     }
     void fluxes(int sourceCell, DateTime date, double E, double T, double ET) {
         if (sourceCell != cell) return
         String key = date.toString("yyyy-MM-dd HH:mm")
         Double q = topbc[key]; assert q != null : "no top boundary for " + key
-        if (dynamicRoots) { rdNow = Math.max(0.02, rootSeries[key]); bIn.etaR = -rdNow }
+        if (dynamicRoots) { rdNow = rootCm(rootSeries[key]); bIn.etaR = -rdNow }
         // WHETGEO hour: input + condensation, uptake of the previous hour
         double dew = -Math.min(0.0, E) - Math.min(0.0, T)
         if (key.endsWith("00:00")) {
